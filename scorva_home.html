@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Scorva connects teachers, headteachers, and parents around a single source of truth — your child's complete school record, updated daily.">
+<title>Scorva — Every child deserves a passport through school</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:#1a1a2e;background:#FAF8F5;overflow-x:hidden}
+a{text-decoration:none}
+
+/* Nav */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:20px 48px;background:#FAF8F5;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(27,79,114,0.08)}
+.nav-brand{font-family:'DM Serif Display',serif;font-size:22px;color:#1B4F72;letter-spacing:-0.3px}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:14px;color:#4A5568;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:#1B4F72}
+.nav-cta{background:#1B4F72;color:#fff !important;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;transition:background 0.2s}
+.nav-cta:hover{background:#164266}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-hamburger span{width:22px;height:2px;background:#1B4F72;border-radius:2px;transition:all 0.3s}
+
+/* Hero */
+.hero{padding:80px 48px 60px;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:#E8F4F8;color:#1B4F72;font-size:12px;font-weight:600;padding:6px 12px;border-radius:20px;margin-bottom:24px;text-transform:uppercase;letter-spacing:0.8px}
+.hero-eyebrow span{width:6px;height:6px;background:#F5A623;border-radius:50%;display:inline-block;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero-headline{font-family:'DM Serif Display',serif;font-size:48px;line-height:1.1;color:#1B4F72;margin-bottom:20px;letter-spacing:-0.5px}
+.hero-headline em{font-style:italic;color:#F5A623}
+.hero-body{font-size:17px;color:#4A5568;line-height:1.7;margin-bottom:36px;max-width:420px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:#1B4F72;color:#fff;padding:14px 28px;border-radius:8px;font-size:15px;font-weight:600;transition:all 0.2s;display:inline-block;cursor:pointer;border:none}
+.btn-primary:hover{background:#164266;transform:translateY(-1px);color:#fff}
+.btn-ghost{border:1.5px solid #1B4F72;color:#1B4F72;padding:14px 28px;border-radius:8px;font-size:15px;font-weight:600;display:inline-block;transition:all 0.2s}
+.btn-ghost:hover{background:#1B4F72;color:#fff}
+
+/* Loop chain */
+.hero-visual{position:relative}
+.loop-chain{display:flex;flex-direction:column;gap:0}
+.loop-card{background:#fff;border-radius:14px;padding:20px 24px;border:1px solid rgba(27,79,114,0.1);position:relative;opacity:0;transform:translateY(16px);transition:opacity 0.5s ease,transform 0.5s ease;box-shadow:0 2px 12px rgba(27,79,114,0.06)}
+.loop-card.visible{opacity:1;transform:translateY(0)}
+.loop-connector{width:2px;height:24px;background:linear-gradient(#1B4F72,#F5A623);margin-left:36px}
+.loop-card-role{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.loop-card-role.teacher{color:#1B4F72}
+.loop-card-role.system{color:#F5A623}
+.loop-card-role.parent{color:#2E8B57}
+.loop-card-content{font-size:14px;color:#4A5568;line-height:1.5}
+.loop-card-content strong{color:#1a1a2e}
+.loop-badge{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+.loop-badge.t{background:#E8F4F8}
+.loop-badge.s{background:#FFF8E8}
+.loop-badge.p{background:#E8F5EE}
+
+/* Stats */
+.stats-band{background:#fff;border-top:1px solid rgba(27,79,114,0.08);border-bottom:1px solid rgba(27,79,114,0.08);padding:48px}
+.stats-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat-num{font-family:'DM Serif Display',serif;font-size:42px;color:#1B4F72;line-height:1}
+.stat-label{font-size:13px;color:#4A5568;margin-top:6px}
+
+/* Section */
+.section{padding:80px 48px;max-width:1100px;margin:0 auto}
+.section-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#F5A623;margin-bottom:12px}
+.section-title{font-family:'DM Serif Display',serif;font-size:36px;color:#1B4F72;margin-bottom:16px;line-height:1.2}
+.section-body{font-size:16px;color:#4A5568;line-height:1.7;max-width:520px;margin-bottom:48px}
+
+/* Features */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feature-card{background:#fff;border-radius:14px;padding:28px;border:1px solid rgba(27,79,114,0.08);transition:all 0.2s}
+.feature-card:hover{border-color:rgba(27,79,114,0.2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(27,79,114,0.08)}
+.feature-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
+.feature-icon.navy{background:#E8F4F8}
+.feature-icon.amber{background:#FFF8E8}
+.feature-icon.green{background:#E8F5EE}
+.feature-name{font-size:15px;font-weight:600;color:#1a1a2e;margin-bottom:8px}
+.feature-desc{font-size:14px;color:#4A5568;line-height:1.6}
+
+/* Rx divider */
+.divider-full{background:#1B4F72;padding:72px 48px;margin:0}
+.divider-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.divider-title{font-family:'DM Serif Display',serif;font-size:36px;color:#fff;margin-bottom:16px;line-height:1.2}
+.divider-body{font-size:16px;color:rgba(255,255,255,0.75);line-height:1.7}
+.rx-card-demo{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:24px;border-left:4px solid #F5A623}
+.rx-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#F5A623;margin-bottom:12px}
+.rx-text{font-size:14px;color:rgba(255,255,255,0.85);line-height:1.7}
+.rx-meta{font-size:12px;color:rgba(255,255,255,0.45);margin-top:12px}
+
+/* Roles */
+.roles-section{padding:80px 48px;max-width:1100px;margin:0 auto}
+.roles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.role-card{border-radius:14px;padding:32px;position:relative;overflow:hidden}
+.role-card.admin{background:#E8F4F8;border:1px solid rgba(27,79,114,0.15)}
+.role-card.teacher{background:#FFF8E8;border:1px solid rgba(245,166,35,0.2)}
+.role-card.parent{background:#E8F5EE;border:1px solid rgba(46,139,87,0.15)}
+.role-title{font-size:18px;font-weight:600;margin-bottom:8px}
+.role-card.admin .role-title{color:#1B4F72}
+.role-card.teacher .role-title{color:#B8760A}
+.role-card.parent .role-title{color:#1A6B3A}
+.role-desc{font-size:14px;line-height:1.6;margin-bottom:20px}
+.role-card.admin .role-desc{color:#2C5F7A}
+.role-card.teacher .role-desc{color:#7A5209}
+.role-card.parent .role-desc{color:#1A4D2A}
+.role-features{list-style:none;display:flex;flex-direction:column;gap:8px}
+.role-features li{font-size:13px;display:flex;align-items:center;gap:8px}
+.role-card.admin .role-features li{color:#1B4F72}
+.role-card.teacher .role-features li{color:#B8760A}
+.role-card.parent .role-features li{color:#1A6B3A}
+.role-features li::before{content:'✓';font-weight:700;flex-shrink:0}
+
+/* CTA */
+.cta-section{padding:80px 48px;text-align:center;max-width:700px;margin:0 auto}
+.cta-title{font-family:'DM Serif Display',serif;font-size:42px;color:#1B4F72;margin-bottom:16px;line-height:1.15}
+.cta-body{font-size:16px;color:#4A5568;margin-bottom:36px;line-height:1.7}
+.cta-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+/* Footer */
+.footer{background:#1B4F72;padding:40px 48px}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.footer-brand{font-family:'DM Serif Display',serif;font-size:20px;color:#fff}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:13px;color:rgba(255,255,255,0.6);transition:color 0.2s}
+.footer-links a:hover{color:#fff}
+
+/* Responsive */
+@media(max-width:768px){
+  .nav{padding:16px 24px}
+  .nav-links{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:#FAF8F5;padding:20px 24px;border-bottom:1px solid rgba(27,79,114,0.08);gap:16px;align-items:flex-start}
+  .nav-hamburger{display:flex}
+  .hero{grid-template-columns:1fr;padding:48px 24px 40px;gap:40px}
+  .hero-headline{font-size:34px}
+  .hero-body{font-size:15px}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .section{padding:56px 24px}
+  .features-grid{grid-template-columns:1fr}
+  .divider-full{padding:48px 24px}
+  .divider-inner{grid-template-columns:1fr;gap:32px}
+  .roles-section{padding:56px 24px}
+  .roles-grid{grid-template-columns:1fr}
+  .cta-section{padding:56px 24px}
+  .footer{padding:32px 24px}
+  .footer-inner{flex-direction:column;gap:20px;text-align:center}
+  .footer-links{justify-content:center}
+  .section-title{font-size:28px}
+  .divider-title{font-size:28px}
+  .cta-title{font-size:32px}
+}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">Scorva</div>
+  <div class="nav-links" id="nav-links">
+    <a href="#how-it-works">How it works</a>
+    <a href="#for-schools">For schools</a>
+    <a href="#rx">Scorva Rx</a>
+    <a href="#" class="nav-cta">Get started</a>
+  </div>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow"><span></span>Built for Nigerian primary schools</div>
+    <h1 class="hero-headline">Every child deserves a <em>passport</em> through school</h1>
+    <p class="hero-body">Scorva connects teachers, headteachers, and parents around a single source of truth — your child's complete school record, updated daily, delivered to your phone every Sunday.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Register your school</a>
+      <a href="#how-it-works" class="btn-ghost">See how it works</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="loop-chain">
+      <div class="loop-card" id="card1">
+        <div class="loop-badge t">✏️</div>
+        <div class="loop-card-role teacher">Class Teacher</div>
+        <div class="loop-card-content">Marked <strong>Chidi Okafor</strong> present. Added a note: strong focus during maths today.</div>
+      </div>
+      <div class="loop-connector"></div>
+      <div class="loop-card" id="card2">
+        <div class="loop-badge s">⚡</div>
+        <div class="loop-card-role system">Scorva</div>
+        <div class="loop-card-content">Passport updated · Rx generating Saturday night · Delivery: Sunday 8am</div>
+      </div>
+      <div class="loop-connector"></div>
+      <div class="loop-card" id="card3">
+        <div class="loop-badge p">📱</div>
+        <div class="loop-card-role parent">Parent</div>
+        <div class="loop-card-content"><strong>Good morning.</strong> Chidi had a strong week. 94% attendance. Ask him about the maths lesson — he's building confidence.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="reveal">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Roles. One product.</div>
+    </div>
+    <div class="reveal">
+      <div class="stat-num">7s</div>
+      <div class="stat-label">To mark a student present</div>
+    </div>
+    <div class="reveal">
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Offline sync retention</div>
+    </div>
+    <div class="reveal">
+      <div class="stat-num">Sun</div>
+      <div class="stat-label">Parents hear from school</div>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="how-it-works">
+  <div class="section-label reveal">How it works</div>
+  <h2 class="section-title reveal">One loop. Three roles. Zero friction.</h2>
+  <p class="section-body reveal">Scorva is built around a simple chain: the teacher logs something, it feeds the child's passport, the parent receives something useful. Every feature serves that loop — nothing else.</p>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon navy">📋</div>
+      <div class="feature-name">Offline-first attendance</div>
+      <div class="feature-desc">Teachers log attendance on any Android phone — WiFi or not. Records sync the moment connection returns.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon amber">📊</div>
+      <div class="feature-name">The Child Passport</div>
+      <div class="feature-desc">Every child's complete school record — attendance, scores, teacher observations — in one place, from nursery through primary 6.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon green">💌</div>
+      <div class="feature-name">Scorva Rx</div>
+      <div class="feature-desc">An AI-written weekly summary delivered to parents every Sunday morning. Warm. Practical. Under 150 words.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon navy">🏫</div>
+      <div class="feature-name">School management</div>
+      <div class="feature-desc">Import your entire student roster via CSV or Excel. Promote classes at year-end. Track transfers in and out.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon amber">🔒</div>
+      <div class="feature-name">Privacy by design</div>
+      <div class="feature-desc">Teacher observations are never shown to headteachers. Parent passport access can never be locked — including for unpaid fees.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon green">📱</div>
+      <div class="feature-name">No app download needed</div>
+      <div class="feature-desc">Scorva runs in the browser and installs as a home screen app on any Android or iPhone. No app store, no updates to manage.</div>
+    </div>
+  </div>
+</section>
+
+<section class="divider-full" id="rx">
+  <div class="divider-inner">
+    <div>
+      <h2 class="divider-title">Scorva Rx — your child's weekly report</h2>
+      <p class="divider-body">Every Saturday night, Scorva reads the week's data for every child — attendance, scores, teacher notes — and writes a personalised weekly summary. Parents wake up Sunday morning to something genuinely useful, not a generic newsletter.</p>
+    </div>
+    <div class="rx-card-demo">
+      <div class="rx-label">Scorva Rx · Week of 15 Jun 2026</div>
+      <div class="rx-text">Chidi had a consistent week — present all five days and visibly engaged in Mathematics. His class teacher noted strong problem-solving focus during Tuesday's lesson. For the week ahead, ask Chidi to walk you through one maths problem he solved this week. Getting him to explain it builds retention and shows him you're paying attention.</div>
+      <div class="rx-meta">Delivered Sunday 8:00am · Chidi Okafor · Primary 3</div>
+    </div>
+  </div>
+</section>
+
+<section class="roles-section" id="for-schools">
+  <div class="section-label reveal">Built for everyone in the school</div>
+  <h2 class="section-title reveal">One product. Three perspectives.</h2>
+  <div class="roles-grid">
+    <div class="role-card admin reveal">
+      <div class="role-title">Headteacher</div>
+      <div class="role-desc">Your daily brief shows who's logged attendance, which classes are unmarked, and recent observations — before 8am every morning.</div>
+      <ul class="role-features">
+        <li>Daily brief dashboard</li>
+        <li>Full student roster</li>
+        <li>Teacher management</li>
+        <li>CSV and Excel import</li>
+        <li>Class promotion at year-end</li>
+        <li>Parent consent visibility</li>
+      </ul>
+    </div>
+    <div class="role-card teacher reveal">
+      <div class="role-title">Class Teacher</div>
+      <div class="role-desc">Take register in under 2 minutes. Add scores and observations that matter. Works on a Tecno Spark on 3G — or no network at all.</div>
+      <ul class="role-features">
+        <li>Offline attendance register</li>
+        <li>Score entry by subject</li>
+        <li>Observation logging</li>
+        <li>Student detail view</li>
+        <li>Auto-sync when online</li>
+        <li>Class-scoped — your students only</li>
+      </ul>
+    </div>
+    <div class="role-card parent reveal">
+      <div class="role-title">Parent</div>
+      <div class="role-desc">Log in with your phone number — no password, no app download. Link your child with their Scorva code and their passport is yours.</div>
+      <ul class="role-features">
+        <li>Phone OTP login</li>
+        <li>Child passport — full history</li>
+        <li>Attendance and score summaries</li>
+        <li>Teacher notes (where shared)</li>
+        <li>Scorva Rx every Sunday</li>
+        <li>Link multiple children</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2 class="cta-title reveal">Ready to bring Scorva to your school?</h2>
+  <p class="cta-body reveal">Schools in our pilot are onboarding in under a day. Import your student roster, add your teachers, and your first Scorva Rx goes out Sunday morning.</p>
+  <div class="cta-actions reveal">
+    <a href="#" class="btn-primary">Register your school</a>
+    <a href="#" class="btn-ghost">Talk to us first</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Scorva</div>
+      <div class="footer-tagline">Every child deserves a passport through school.</div>
+    </div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleNav(){
+  const links = document.getElementById('nav-links');
+  links.classList.toggle('open');
+}
+
+// Animate hero cards on load
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('card1').classList.add('visible'), 200);
+  setTimeout(() => document.getElementById('card2').classList.add('visible'), 500);
+  setTimeout(() => document.getElementById('card3').classList.add('visible'), 800);
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if(entry.isIntersecting){
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, 100);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
